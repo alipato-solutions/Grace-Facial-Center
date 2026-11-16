@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import AboutGrace from '../components/AboutGrace.astro';
+import Schedule from '../components/Schedule.astro';
+import Gallery from '../components/Gallery.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+---
+<BaseLayout
+  title="Grace Facial Center: facial and laser clinic in Roxas City"
+  description="Acne treatment, diamond peel, laser hair removal, IV drip and ear piercing with Ms. Grace at Capiz Business Center, Roxas City. Walk-ins welcome."
+  ogTitle="Grace Facial Center, Roxas City"
+  ogDescription="Facial and laser clinic at Capiz Business Center, 2nd Floor, Room 13. Walk-ins welcome. Call or text 0917 109 0095."
+>
+  <Header />
+  <main>
+    <Hero />
+    <Services />
+    <AboutGrace />
+    <Schedule />
+    <Gallery />
+    <Contact />
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import clinic from '../data/clinic.json';
+import ledAndLaser from '../assets/images/led-and-laser.png';
+import steamerCabinet from '../assets/images/steamer-cabinet.png';
+import steamerBed from '../assets/images/steamer-bed.png';
+import laserHandpiece from '../assets/images/laser-handpiece.png';
+---
+<section class="sec" id="gallery" aria-labelledby="c-h">
+  <div class="wrap">
+    <h2 class="strip-word" id="c-h" data-reveal>Room 13 <small>Treatment beds, the facial steamer, the LED light and the laser, on the second floor of Capiz Business Center.</small></h2>
+    <div class="strip" data-reveal="stagger" data-settle>
+      <figure class="ph zoom"><span class="ph__in"><Image src={ledAndLaser} alt="The red LED therapy machine beside the laser unit" widths={[331, 548]} sizes="331px" format="webp" /></span></figure>
+      <figure class="ph zoom"><span class="ph__in"><Image src={steamerCabinet} alt="White cabinet with painted pink flowers in the treatment room" format="webp" /></span></figure>
+      <figure class="ph zoom"><span class="ph__in"><Image src={steamerBed} alt="A treatment bed seen through the facial steamer ring" widths={[305, 558]} sizes="305px" format="webp" /></span></figure>
+      <figure class="ph zoom"><span class="ph__in"><Image src={laserHandpiece} alt="The laser handpiece on its stand" format="webp" /></span></figure>
+      <div class="tile"><b>{clinic.since}</b><span>In Roxas City since, at Capiz Business Center</span></div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+/* Gallery: a type banner over a strip */
+.strip-word{font:800 250px/.8 var(--display);font-variation-settings:"wdth" 62;text-transform:uppercase;color:var(--action);letter-spacing:-.015em;display:flex;justify-content:space-between;align-items:end}
+.strip-word small{font:500 17px/1.5 var(--text);text-transform:none;color:var(--muted);max-width:20em;letter-spacing:0;padding-bottom:18px}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--gap);margin-top:36px;height:340px}
+.strip .ph img{object-position:40% 55%}
+.strip .tile{border-radius:var(--r);background:var(--action);color:#fff;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+.strip .tile b{font:800 92px/.85 var(--display);font-variation-settings:"wdth" 62;text-transform:uppercase}
+.strip .tile span{font-size:15px}
+</style>

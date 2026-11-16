@@ -1,0 +1,40 @@
+---
+const branches = ['Roxas City, Capiz', 'Pavia, Iloilo', 'Bulacan', 'Lipa, Batangas'];
+---
+<section class="sec sec--paper" id="schedule" aria-labelledby="s-h">
+  <div class="wrap">
+    <div class="top" data-reveal="stagger">
+      <div><h2 class="h2" id="s-h">Two cities, one week</h2></div>
+      <p>Find her in Pavia at the start of the week and in Roxas City from Wednesday on.</p>
+    </div>
+    <div class="split" data-reveal="stagger">
+      <div class="city city--pavia">
+        <span class="days">Mon–Tue</span>
+        <div><h3 class="h3">Pavia, Iloilo</h3><p>9:00am to 7:00pm · Grace Aesthetic Clinic</p></div>
+      </div>
+      <div class="city city--roxas">
+        <span class="days">Wed–Sun</span>
+        <div><h3 class="h3">Roxas City, Capiz</h3><p>11:00am to 7:00pm · Capiz Business Center, 2nd Floor, Room 13</p></div>
+      </div>
+    </div>
+    <div class="chips"><span data-reveal="fade">All branches</span><ul class="chips" data-reveal="stagger">{branches.map((b) => <li>{b}</li>)}</ul></div>
+  </div>
+</section>
+
+<style is:global>
+/* Schedule and branches: two-city split poster */
+.split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+.city{border-radius:var(--r);padding:36px;min-height:400px;display:flex;flex-direction:column;justify-content:space-between}
+.city--pavia{grid-column:1 / span 5;background:var(--blush);border:1px solid var(--line)}
+.city--roxas{grid-column:6 / -1;background:var(--action);color:#fff}
+.city .days{white-space:nowrap;font:800 124px/.82 var(--display);font-variation-settings:"wdth" 62;text-transform:uppercase}
+.city--pavia .days{color:var(--action)}
+.city--roxas .days{font-size:176px}
+.city .h3{font-size:46px}
+.city p{font-size:18px;margin-top:6px}
+.chips{display:flex;gap:12px;margin-top:28px;align-items:center}
+.chips .chips{margin:0}
+.chips>span{font:600 13px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:8px}
+.chips li{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:99px;border:1px solid var(--line);background:var(--paper);font-weight:500}
+.chips li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
+</style>

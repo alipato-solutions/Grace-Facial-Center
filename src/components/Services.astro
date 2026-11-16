@@ -1,0 +1,88 @@
+---
+// Prices and the service menu come from src/data/services.json.
+// Edit that file to change a price, add a service, or rename a category.
+import { Image } from 'astro:assets';
+import services from '../data/services.json';
+import clinic from '../data/clinic.json';
+import { image, peso } from '../lib/images';
+
+const { featured, piercing, otherPriced, menu } = services;
+const tags = [
+  ...piercing.items.map((i) => ({ ...i, alt: false })),
+  ...otherPriced.map((i) => ({ ...i, alt: true })),
+];
+---
+<!-- Prices (magenta poster) -->
+<section class="sec sec--mag" id="treatments" aria-labelledby="t-h">
+  <div class="wrap">
+    <div class="top" data-reveal="stagger">
+      <div><h2 class="h2" id="t-h">The price tags</h2></div>
+      <p>Walk in or book ahead. These are the clinic's own published prices.</p>
+    </div>
+    <div class="wall">
+      <article class="poster" data-reveal>
+        <figure class="ph zoom"><span class="ph__in"><Image src={image(featured.image)} alt={featured.imageAlt} widths={[320, 372]} sizes="320px" format="webp" /></span></figure>
+        <h3 class="h3">{featured.name}</h3>
+        <p><b class="peso">{peso(featured.price)}</b>{featured.save ? <span>Save {peso(featured.save)}</span> : null}</p>
+      </article>
+      <div class="tags">
+        <div class="tags__h" data-reveal><h3 class="h3">{piercing.title}</h3><span>{piercing.tagline}</span></div>
+        <ul data-reveal="stagger">
+          {tags.map((t) => (
+            <li class={t.alt ? 'alt' : undefined}><b class="peso">{peso(t.price)}</b><span>{t.name}{t.note && <small>{t.note}</small>}</span></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Full menu -->
+<section class="sec" id="menu" aria-labelledby="m-h">
+  <div class="wrap">
+    <div class="top" data-reveal="stagger">
+      <div><h2 class="h2" id="m-h">Facials, laser and IV drips</h2></div>
+      <p>Prices for these are given when you call, text or walk in.</p>
+    </div>
+    <div class="rows" data-reveal="stagger">
+      {menu.map((group, i) => (
+        <div class="row"><h3 class="h3"><i>{String(i + 1).padStart(2, '0')}</i>{group.category}</h3><ul>{group.items.map((item) => <li>{item}</li>)}</ul></div>
+      ))}
+    </div>
+    <div class="rows__end" data-reveal><span class="mut">Not sure which treatment fits your skin? Ask Ms. Grace.</span><a class="btn btn--primary" href={`sms:${clinic.phone.e164}`}>Text for a price</a></div>
+  </div>
+</section>
+
+<style is:global>
+/* Services: prices as a wall of tags */
+.wall{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:start}
+.poster{grid-column:1 / span 4}
+.poster .ph{width:320px;aspect-ratio:1;border-radius:var(--r)}
+.poster .h3{font-size:36px;margin-top:20px}
+.poster p{display:flex;align-items:baseline;gap:14px;margin-top:8px}
+.poster p b{font-size:64px;line-height:.9}
+.poster p span{font:600 14px var(--text);background:#fff;color:var(--action);border-radius:99px;padding:6px 12px}
+.tags{grid-column:6 / -1}
+.tags__h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid rgba(255,255,255,.5);padding-bottom:12px;margin-bottom:var(--gap)}
+.tags__h .h3{font-size:44px}
+.tags__h span{font:600 13px/1 var(--text);letter-spacing:.14em;text-transform:uppercase}
+.tags ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tags li{background:var(--blush);color:var(--ink);border-radius:var(--r);padding:18px 18px 16px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.tags li::before{content:"";position:absolute;top:14px;right:14px;width:10px;height:10px;border-radius:50%;background:var(--action)}
+.tags li b{font-size:52px;line-height:.9;color:var(--action)}
+.tags li span{font-weight:600;font-size:16px;line-height:1.25}
+.tags li small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.tags li.alt{background:var(--deep);color:#fff;outline:1px dashed rgba(255,255,255,.5);outline-offset:-7px}
+.tags li.alt::before{background:#fff}
+.tags li.alt b{color:#fff}
+.tags li.alt small{color:rgba(255,255,255,.8)}
+
+/* Services: full menu as category rows with chips */
+.rows{border-top:3px solid var(--ink)}
+.row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);padding:26px 0;border-bottom:1px solid var(--line);align-items:center}
+.row .h3{grid-column:1 / span 4;font-size:44px;display:flex;gap:16px;align-items:baseline}
+.row .h3 i{font-style:normal;font-size:18px;color:var(--blue)}
+.row ul{grid-column:5 / -1;display:flex;flex-wrap:wrap;gap:10px}
+.row li{height:42px;display:inline-flex;align-items:center;padding:0 18px;border-radius:99px;background:var(--paper);border:1px solid rgba(183,4,78,.25);font-size:16px;font-weight:500}
+.rows__end{display:flex;align-items:center;justify-content:space-between;margin-top:32px;font-size:17px}
+</style>

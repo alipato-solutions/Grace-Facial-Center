@@ -1,0 +1,178 @@
+---
+import '../styles/base.css';
+import '../styles/motion.css';
+import clinic from '../data/clinic.json';
+import services from '../data/services.json';
+
+interface Props {
+  title: string;
+  description: string;
+  ogTitle?: string;
+  ogDescription?: string;
+}
+const { title, description, ogTitle = title, ogDescription = description } = Astro.props;
+
+const site = Astro.site ?? new URL('http://localhost:4321/');
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = new URL('/og-image.jpg', site).href;
+const logoUrl = new URL('/logo.png', site).href;
+
+// schema.org LocalBusiness (BeautySalon) built from the same data files the page renders,
+// so the address, hours, phone and prices in search results never drift from the page.
+const { address, hours, phone } = clinic;
+const offer = (name: string, price?: number) => ({
+  '@type': 'Offer',
+  itemOffered: { '@type': 'Service', name },
+  ...(price !== undefined ? { price: String(price), priceCurrency: 'PHP' } : {}),
+});
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BeautySalon',
+  '@id': `${site.href}#business`,
+  name: clinic.name,
+  alternateName: clinic.alternateNames,
+  description,
+  slogan: clinic.tagline,
+  url: site.href,
+  image: ogImage,
+  logo: logoUrl,
+  telephone: phone.international,
+  email: clinic.email,
+  foundingDate: String(clinic.since),
+  currenciesAccepted: 'PHP',
+  hasMap: clinic.mapsUrl,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: address.schemaStreet,
+    addressLocality: address.city,
+    addressRegion: address.province,
+    postalCode: address.postalCode,
+    addressCountry: address.country,
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: hours.days.map((d) => `https://schema.org/${d}`),
+      opens: hours.opens,
+      closes: hours.closes,
+    },
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Treatments and prices',
+    itemListElement: [
+      offer(services.featured.name, services.featured.price),
+      ...services.piercing.items.map((i) => offer(`${services.piercing.title}: ${i.name}`, i.price)),
+      ...services.otherPriced.map((i) => offer(i.name, i.price)),
+      ...services.menu.flatMap((g) => g.items.map((name) => offer(name))),
+    ],
+  },
+};
+---
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="pill">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+<meta name="theme-color" content="#fbeef3">
+
+<!-- Open Graph (Facebook, Messenger) and Twitter/X previews -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content={clinic.name}>
+<meta property="og:locale" content="en_PH">
+<meta property="og:url" content={canonical}>
+<meta property="og:title" content={ogTitle}>
+<meta property="og:description" content={ogDescription}>
+<meta property="og:image" content={ogImage}>
+<meta property="og:image:secure_url" content={ogImage}>
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Grace Facial Center logo beside photos of the LED light therapy, Ms. Grace and the facial steamer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={ogTitle}>
+<meta name="twitter:description" content={ogDescription}>
+<meta name="twitter:image" content={ogImage}>
+
+<link rel="icon" href="/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,500..900&family=Onest:wght@400..600&display=swap" rel="stylesheet">
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+<!-- Motion, step 1 (skipped for reduced motion): hide the hero before first paint, and arm the scroll reveals.
+     Both have a safety net: if the later script never runs, everything is shown again. -->
+<script is:inline>(function(){var d=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('m-enter');setTimeout(function(){d.classList.add('m-enter-done')},700);if('IntersectionObserver' in window){d.classList.add('rv');setTimeout(function(){if(!d.classList.contains('rv-on'))d.classList.remove('rv')},2500)}})()</script>
+</head>
+<body>
+<slot />
+
+<!-- Entrance animation, step 2: split the headline into words and stagger them in by line. -->
+<script is:inline>
+(function(){
+  var d=document.documentElement; if(!d.classList.contains('m-enter'))return;
+  function run(){
+    var h=document.querySelector('[data-enter] h1'); if(!h)return;
+    h.setAttribute('aria-label',h.textContent.replace(/\s+/g,' ').trim());
+    var words=[];
+    (function walk(n){[].slice.call(n.childNodes).forEach(function(c){
+      if(c.nodeType===3){var f=document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(function(p){if(!p)return;
+          if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}
+          var o=document.createElement('span');o.className='w';o.setAttribute('aria-hidden','true');
+          var i=document.createElement('span');i.textContent=p;o.appendChild(i);f.appendChild(o);words.push(o)});
+        c.parentNode.replaceChild(f,c);
+      }else if(c.nodeType===1&&!c.hasAttribute('data-noenter'))walk(c)})})(h);
+    var tops=[];
+    words.forEach(function(w){var t=Math.round(w.getBoundingClientRect().top),i=-1;
+      for(var k=0;k<tops.length;k++)if(Math.abs(tops[k]-t)<8)i=k;
+      if(i<0){tops.push(t);i=tops.length-1}
+      w.style.setProperty('--d',Math.min(i*80,240)+'ms')});
+    var base=Math.min(tops.length-1,3)*80+350,t=0,p=0;
+    // text follows the headline; the collage photos settle one after another, then the sticker lands
+    [].slice.call(document.querySelectorAll('[data-enter] [data-up]')).forEach(function(e){
+      var ms=e.classList.contains('ph')?200+(p++)*170:e.classList.contains('sticker')?1050:base+(t++)*70;
+      e.style.setProperty('--d',ms+'ms')});
+    d.classList.add('m-go');
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
+</script>
+
+<!-- Motion, step 3: reveal each [data-reveal] block once as it enters the viewport.
+     [data-reveal=stagger] reveals its children in sequence. -->
+<script is:inline>
+(function(){
+  var d=document.documentElement; if(!d.classList.contains('rv'))return;
+  try{
+    var els=[].slice.call(document.querySelectorAll('[data-reveal]'));
+    els.forEach(function(el){
+      if(el.getAttribute('data-reveal')==='stagger')
+        [].slice.call(el.children).forEach(function(c,i){c.style.setProperty('--i',Math.min(i,8))});
+    });
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}});
+    },{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el){io.observe(el)});
+    d.classList.add('rv-on');
+  }catch(err){d.classList.remove('rv')}
+})();
+</script>
+</body>
+</html>
+
+<style is:global>
+/* Entrance: once on load */
+html.m-enter:not(.m-go):not(.m-enter-done) [data-enter] h1,
+html.m-enter:not(.m-go):not(.m-enter-done) [data-up]{opacity:0}
+html.m-go .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.1em;margin-bottom:-.1em}
+html.m-go .w>span{display:inline-block;animation:m-rise 700ms var(--ee) var(--d,0ms) both}
+html.m-go [data-up]{animation:m-up 520ms var(--ee) var(--d,0ms) both}
+@keyframes m-rise{from{transform:translateY(110%)}to{transform:none}}
+@keyframes m-up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>

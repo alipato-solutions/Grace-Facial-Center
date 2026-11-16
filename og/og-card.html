@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- Source for public/og-image.jpg (1200x630, the Facebook share preview).
+     Not part of the site build. To regenerate: serve the project root,
+     open this file at a 1200x630 viewport, and screenshot it as JPEG. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OG card</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,500..900&family=Onest:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fcf0f5;--surface:#f8dde8;--ink:#2a1119;--muted:#6a4652;--action:#b7044e;--blue:#265273;--display:"Archivo",sans-serif;--text:"Onest",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1200px;height:630px;overflow:hidden;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--text)}
+.card{position:relative;width:1200px;height:630px;padding:64px;display:grid;grid-template-columns:536px 496px;column-gap:40px}
+.l{display:flex;flex-direction:column;justify-content:space-between}
+.logo{width:236px;border-radius:8px}
+h1{font:800 94px/.86 var(--display);font-variation-settings:"wdth" 62;text-transform:uppercase;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--action)}
+.meta{font-size:21px;line-height:1.4;color:var(--muted)}
+.meta b{display:block;font:800 44px/1 var(--display);font-variation-settings:"wdth" 62;color:var(--action);margin-bottom:6px}
+.r{position:relative;display:grid;grid-template-columns:296px 176px;grid-template-rows:290px 188px;gap:24px;height:502px}
+.ph{overflow:hidden;border-radius:14px;background:var(--surface)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.led{grid-row:1 / span 2}
+.led img{object-position:30% 70%}
+.grace img{object-position:50% 20%}
+.steam img{object-position:55% 60%}
+.sticker{position:absolute;left:230px;top:322px;width:132px;height:132px;border-radius:50%;background:var(--action);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--blue),0 12px 30px -12px rgba(141,3,60,.65)}
+.sticker b{font:800 21px/.95 var(--display);font-variation-settings:"wdth" 62;text-transform:uppercase;text-align:center}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="l">
+    <img class="logo" src="../src/assets/images/logo.png" alt="">
+    <h1>Facial and laser clinic in <em>Roxas City</em></h1>
+    <p class="meta"><b>0917 109 0095</b>Capiz Business Center, 2nd Floor, Room 13</p>
+  </div>
+  <div class="r">
+    <div class="ph led"><img src="../src/assets/images/led-therapy.png" alt=""></div>
+    <div class="ph grace"><img src="../src/assets/images/ms-grace.png" alt=""></div>
+    <div class="ph steam"><img src="../src/assets/images/steamer.png" alt=""></div>
+    <p class="sticker"><b>Walk-ins<br>welcome</b></p>
+  </div>
+</div>
+</body>
+</html>

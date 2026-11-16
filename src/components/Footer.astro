@@ -1,0 +1,12 @@
+---
+import { Image } from 'astro:assets';
+import clinic from '../data/clinic.json';
+import logo from '../assets/images/logo.png';
+---
+<footer class="foot">
+  <div class="wrap" data-reveal="fade">
+    <Image src={logo} alt="" widths={[76, 152]} sizes="76px" format="webp" quality={90} />
+    <p>{clinic.name} · Since {clinic.since} · {clinic.address.short}, {clinic.address.city}</p>
+    <p><a class="ul" href={`mailto:${clinic.email}`}>{clinic.email}</a></p>
+  </div>
+</footer>

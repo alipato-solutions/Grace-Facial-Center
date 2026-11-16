@@ -1,0 +1,57 @@
+{
+  "featured": {
+    "name": "Carbon Doll Whitening 5+1",
+    "price": 3495,
+    "save": 699,
+    "image": "carbon-doll-offer.png",
+    "imageAlt": "The clinic's Carbon Doll Whitening 5+1 flyer"
+  },
+  "piercing": {
+    "title": "Ear piercing",
+    "tagline": "Elegant. Safe. Confident.",
+    "items": [
+      { "name": "Lobe", "note": "with earrings", "price": 199 },
+      { "name": "Helix", "price": 280 },
+      { "name": "Flat / Conch", "price": 380 },
+      { "name": "Tragus / Daith", "price": 480 },
+      { "name": "Industrial", "price": 680 },
+      { "name": "Septum / Nostril", "price": 620 },
+      { "name": "Navel", "price": 580 }
+    ]
+  },
+  "otherPriced": [
+    { "name": "Sclerotherapy", "note": "Varicose veins, per 1 ml", "price": 999 }
+  ],
+  "menu": [
+    {
+      "category": "Facial care",
+      "items": [
+        "Acne Treatment",
+        "Anti-aging Treatment",
+        "Diamond Peel",
+        "Face Contouring Treatment",
+        "Hydra-Oxygenating Treatment",
+        "Microneedling Treatment"
+      ]
+    },
+    {
+      "category": "Advanced laser",
+      "items": [
+        "Permanent Hair Removal",
+        "Melasma Removal",
+        "Tattoo Removal",
+        "Underarm Whitening",
+        "Facial Whitening Treatment",
+        "Wart Removal, Face and Body"
+      ]
+    },
+    {
+      "category": "Whitening and collagen",
+      "items": ["IV Push", "IV Drip", "Glutathione", "Body Slimming"]
+    },
+    {
+      "category": "Other services",
+      "items": ["Eyelashes", "Threading", "Piercing", "Nails"]
+    }
+  ]
+}

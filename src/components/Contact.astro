@@ -1,0 +1,43 @@
+---
+import ArrowIcon from './ArrowIcon.astro';
+import clinic from '../data/clinic.json';
+const { phone, address } = clinic;
+---
+<section class="sec sec--pink" id="visit" aria-labelledby="v-h">
+  <div class="wrap close">
+    <div class="close__l" data-reveal="stagger">
+      <p class="giant" aria-hidden="true">Walk-ins<span>welcome</span></p>
+      <p>The clinic accepts walk-ins in Roxas City, Wednesday to Sunday. For a set time, call or text {phone.display}.</p>
+    </div>
+    <div class="card" data-reveal style="--i:2">
+      <h2 class="h2" id="v-h">Book or visit</h2>
+      <dl>
+        <div><dt>Call or text</dt><dd class="ph-no"><a href={`tel:${phone.e164}`}>{phone.display}</a></dd></div>
+        <div><dt>Address</dt><dd>{address.short}<br>{address.street}, {address.city}</dd></div>
+        <div><dt>Hours</dt><dd>{clinic.hours.label}</dd></div>
+      </dl>
+      <div class="btns">
+        <a class="btn btn--primary" href={`tel:${phone.e164}`}>Book now</a>
+        <a class="btn btn--secondary" href={clinic.mapsUrl} target="_blank" rel="noopener">Get directions<ArrowIcon /></a>
+      </div>
+      <p class="soc">{clinic.email} · Instagram: {clinic.instagram}<br>Facebook: {clinic.facebook}</p>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+/* Location / contact */
+.close{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:center}
+.close__l{grid-column:1 / span 7}
+.close__l .giant{font-size:190px;color:var(--action)}
+.close__l .giant span{color:var(--ink)}
+.close__l p{font-size:19px;margin-top:28px;max-width:28em}
+.card{grid-column:8 / -1;background:var(--paper);border-radius:var(--r);padding:36px;box-shadow:0 30px 60px -40px rgba(141,3,60,.45);border:1px solid var(--line)}
+.card .h2{font-size:56px}
+.card dl{margin-top:22px;display:grid;gap:14px}
+.card dt{font:600 12px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.card dd{font-size:17px;margin-top:5px}
+.card dd.ph-no a{font:800 54px/.9 var(--display);font-variation-settings:"wdth" 62;color:var(--action);text-decoration:none}
+.card .btns{display:flex;gap:12px;margin-top:26px}
+.card .soc{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);line-height:1.8}
+</style>

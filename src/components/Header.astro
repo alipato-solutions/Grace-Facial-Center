@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/images/logo.png';
+import clinic from '../data/clinic.json';
+
+const links = [
+  { href: '#treatments', label: 'Treatments' },
+  { href: '#ms-grace', label: 'Ms. Grace' },
+  { href: '#schedule', label: 'Schedule' },
+  { href: '#gallery', label: 'Clinic' },
+  { href: '#visit', label: 'Visit' },
+];
+---
+<header class="nav">
+  <div class="wrap">
+    <a class="skip" href="#hero">Skip to the clinic details</a>
+    <a class="logo" href="#hero" aria-label="Grace Facial Center, Roxas City, Capiz">
+      <Image src={logo} alt="Grace Facial Center, Roxas City, Capiz" widths={[101, 202, 337]} sizes="101px" format="webp" quality={90} loading="eager" />
+    </a>
+    <ul class="nav__links">
+      {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    </ul>
+    <a class="btn btn--primary" href={`tel:${clinic.phone.e164}`}>Book now</a>
+  </div>
+</header>

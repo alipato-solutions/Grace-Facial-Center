@@ -1,0 +1,104 @@
+/* Motion: "pages of a beauty magazine being laid out one by one".
+   Rules of the house:
+   - transform and opacity only (the pink shadow is an overlay whose opacity fades, never an animated box-shadow);
+   - content is visible by default; it is only hidden once JS has added html.rv AND the visitor allows motion;
+   - each element reveals once; hover effects only where a real pointer can hover;
+   - prefers-reduced-motion: no reveals, no parallax, no lifts or zooms (colour feedback stays). */
+
+:root{
+  --soft:cubic-bezier(.33,1,.68,1);   /* gentle ease-out for hovers */
+  --glow:rgba(183,4,78,.42);          /* pink-tinted shadow */
+  --glow-deep:rgba(70,0,26,.5);       /* same shadow, on the magenta poster */
+  --step:95ms;                        /* stagger between siblings */
+}
+
+/* ---------- Scroll reveal (IntersectionObserver adds .is-in once) ---------- */
+@media (prefers-reduced-motion:no-preference){
+  html.rv [data-reveal]:not([data-reveal=stagger]):not(.is-in),
+  html.rv [data-reveal=stagger]:not(.is-in)>*{opacity:0}
+
+  /* :where keeps this default at low specificity so the variants below override it */
+  html.rv :where([data-reveal]:not([data-reveal=stagger])).is-in,
+  html.rv :where([data-reveal=stagger]).is-in>*{animation:rv-up 1100ms var(--ee) calc(var(--i,0) * var(--step)) both}
+
+  html.rv [data-reveal=fade].is-in{animation-name:rv-fade;animation-duration:1300ms}
+  html.rv [data-reveal=settle].is-in,
+  html.rv [data-reveal=stagger][data-settle].is-in>*{animation-name:rv-settle;animation-duration:1300ms}
+  html.rv [data-reveal=pop].is-in{animation-name:rv-pop;animation-duration:1000ms}
+
+  /* photos "develop" out of the blush frame a beat after the frame lands */
+  html.rv [data-reveal].is-in .ph img,html.rv .ph[data-reveal].is-in img{animation:rv-fade 1400ms var(--ee) calc(var(--i,0) * var(--step) + 220ms) both}
+}
+[data-reveal=settle],[data-settle]>:nth-child(odd){--tilt:-1.1deg}
+[data-settle]>:nth-child(even){--tilt:.9deg}
+
+@keyframes rv-up{from{opacity:0;transform:translate3d(0,28px,0)}to{opacity:1;transform:none}}
+@keyframes rv-fade{from{opacity:0}to{opacity:1}}
+@keyframes rv-settle{from{opacity:0;transform:translate3d(0,34px,0) rotate(var(--tilt,0deg)) scale(.965)}to{opacity:1;transform:none}}
+@keyframes rv-pop{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:none}}
+
+/* ---------- Hero: collage settles one photo after another, with a slow zoom ---------- */
+html.m-go .spread .ph[data-up]{animation-name:m-settle;animation-duration:1200ms}
+html.m-go .spread .ph img{animation:m-zoom 2800ms var(--ee) var(--d,0ms) both}
+html.m-go .sticker[data-up]{animation-name:rv-pop;animation-duration:1000ms}
+.spread .ph:nth-of-type(odd){--tilt:-1.2deg}
+.spread .ph:nth-of-type(even){--tilt:1deg}
+@keyframes m-settle{from{opacity:0;transform:translate3d(0,26px,0) rotate(var(--tilt,0deg)) scale(.96)}to{opacity:1;transform:none}}
+@keyframes m-zoom{from{scale:1.12}to{scale:1}}
+
+/* Hero to body: as the hero leaves, the collage drifts slower than the page (parallax)
+   and the headline softens, so the magenta spread slides over it rather than cutting in.
+   CSS scroll-driven; browsers without it simply skip this. */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .hero{overflow:clip;view-timeline:--hero block}
+    .hero .spread{animation:hero-drift linear both;animation-timeline:--hero;animation-range:exit 0% exit 100%}
+    .hero .hero__text{animation:hero-soften linear both;animation-timeline:--hero;animation-range:exit 10% exit 100%}
+  }
+}
+@keyframes hero-drift{to{translate:0 72px}}
+@keyframes hero-soften{to{opacity:.3;translate:0 28px}}
+
+/* a soft pink dissolve at the top of the magenta price section */
+#treatments{background-image:linear-gradient(180deg,var(--bg) 0,var(--rose) 40px,var(--hot) 92px,var(--action) 132px)}
+
+/* ---------- Lift with a pink shadow overlay (cards, photos, the gallery tile) ---------- */
+.tags li,.ph.zoom,.strip .tile{position:relative}
+.tags li::after,.ph.zoom::after,.strip .tile::after,.btn::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity 500ms var(--soft)}
+.tags li::after,.ph.zoom::after,.strip .tile::after{box-shadow:0 24px 44px -22px var(--glow),0 8px 18px -12px var(--glow)}
+.sec--mag .tags li::after,.sec--mag .ph.zoom::after{box-shadow:0 24px 44px -20px var(--glow-deep),0 8px 18px -10px var(--glow-deep)}
+
+/* photo frames that lift: the outer frame casts the shadow, the inner one crops the zoom */
+.ph.zoom{overflow:visible}
+.ph__in{display:block;height:100%;overflow:hidden;border-radius:inherit}
+
+/* ---------- Buttons: smooth colour shift plus a pink glow overlay ---------- */
+.btn{position:relative}
+.btn--primary::after{box-shadow:0 12px 26px -10px rgba(227,21,95,.7)}
+.btn--secondary::after{box-shadow:0 10px 22px -12px var(--glow)}
+.btn:focus-visible::after{opacity:1}
+.btn--secondary:focus-visible{color:var(--action);border-color:rgba(183,4,78,.6)}
+
+/* nav links and text links: focus mirrors hover */
+.nav__links a:focus-visible,.ul:focus-visible{color:var(--action);background-size:100% 1px}
+
+@media (hover:hover) and (pointer:fine){
+  .tags li:hover::after,.ph.zoom:hover::after,.strip .tile:hover::after,.btn:hover::after{opacity:1}
+
+  .nav__links a:hover,.ul:hover{color:var(--action);background-size:100% 1px}
+  .btn--primary:hover{background:var(--action-hover)}
+  .btn--secondary:hover{background:rgba(183,4,78,.06);border-color:rgba(183,4,78,.6);color:var(--action)}
+  .visit a:hover{color:var(--action)}
+  .card dd.ph-no a:hover{color:var(--action-hover)}
+  .sticker:hover svg{animation-play-state:paused}
+
+  @media (prefers-reduced-motion:no-preference){
+    .tags li,.ph.zoom,.strip .tile{transition:translate 600ms var(--soft)}
+    .tags li:hover,.ph.zoom:hover,.strip .tile:hover{translate:0 -6px}
+    .btn:hover{translate:0 -2px}
+    .zoom:hover img,.spread .ph:hover img{transform:scale(1.045)}
+    a:hover>.m-arrow{transform:translateX(3px)}
+  }
+}
+
+@media print{html.rv [data-reveal],html.rv [data-reveal]>*{opacity:1!important;animation:none!important}}

@@ -1,0 +1,30 @@
+{
+  "name": "Grace Facial Center",
+  "alternateNames": ["Grace Aesthetic Center", "Grace Aesthetic Clinic"],
+  "tagline": "We make your skin Graceful, Naturally Beautiful.",
+  "since": 2015,
+  "phone": {
+    "display": "0917 109 0095",
+    "e164": "+639171090095",
+    "international": "+63 917 109 0095"
+  },
+  "email": "gracefacialcenter@gmail.com",
+  "instagram": "Gracefacialcenter-roxas",
+  "facebook": "Grace Facial Center – Roxas City, Capiz",
+  "address": {
+    "short": "Capiz Business Center, 2nd Floor, Room 13",
+    "street": "Fuentes Drive",
+    "city": "Roxas City",
+    "province": "Capiz",
+    "postalCode": "5800",
+    "country": "PH",
+    "schemaStreet": "Room 13, 2nd Floor, Capiz Government and Business Center, Fuentes Drive"
+  },
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Capiz+Government+and+Business+Center+Fuentes+Drive+Roxas+City",
+  "hours": {
+    "days": ["Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    "opens": "11:00",
+    "closes": "19:00",
+    "label": "Wednesday to Sunday, 11:00am to 7:00pm"
+  }
+}
