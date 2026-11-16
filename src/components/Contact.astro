@@ -29,15 +29,32 @@ const { phone, address } = clinic;
 /* Location / contact */
 .close{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:center}
 .close__l{grid-column:1 / span 7}
-.close__l .giant{font-size:190px;color:var(--action)}
+.close__l .giant{font-size:clamp(80px,13.2vw,190px);color:var(--action)}
 .close__l .giant span{color:var(--ink)}
 .close__l p{font-size:19px;margin-top:28px;max-width:28em}
 .card{grid-column:8 / -1;background:var(--paper);border-radius:var(--r);padding:36px;box-shadow:0 30px 60px -40px rgba(141,3,60,.45);border:1px solid var(--line)}
-.card .h2{font-size:56px}
+.card .h2{font-size:clamp(40px,4vw,56px)}
 .card dl{margin-top:22px;display:grid;gap:14px}
 .card dt{font:600 12px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .card dd{font-size:17px;margin-top:5px}
-.card dd.ph-no a{font:800 54px/.9 var(--display);font-variation-settings:"wdth" 62;color:var(--action);text-decoration:none}
-.card .btns{display:flex;gap:12px;margin-top:26px}
-.card .soc{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);line-height:1.8}
+.card dd.ph-no a{font:800 clamp(42px,4vw,54px)/.9 var(--display);font-variation-settings:"wdth" 62;color:var(--action);text-decoration:none}
+.card .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.card .soc{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);line-height:1.8;overflow-wrap:anywhere}
+
+@media (max-width:1279px){
+  .close__l{grid-column:1 / span 6}
+  .card{grid-column:7 / -1;padding:32px}
+}
+/* tablets and phones: the big "Walk-ins welcome" line, then the booking card at full width */
+@media (max-width:1023px){
+  .close{display:flex;flex-direction:column;align-items:stretch;gap:48px}
+  .close__l p{font-size:18px}
+  .card{max-width:640px}
+}
+@media (max-width:767px){
+  .close{gap:40px}
+  .close__l p{font-size:17px;margin-top:22px}
+  .card{padding:24px}
+  .card .btns .btn{flex:1 1 auto}
+}
 </style>

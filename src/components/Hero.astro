@@ -27,10 +27,10 @@ import flyerPiercing from '../assets/images/flyer-piercing.png';
       </div>
     </div>
     <div class="spread">
-      <figure class="ph ph--led" data-up><Image src={ledTherapy} alt="Red LED light therapy at the clinic, the client's face covered by a towel" widths={[410, 548]} sizes="410px" format="webp" priority /></figure>
-      <figure class="ph ph--grace" data-up><Image src={msGrace} alt="Ms. Grace, Medical Aesthetician, in her white coat inside the clinic" format="webp" loading="eager" /></figure>
-      <figure class="ph ph--steam" data-up><Image src={steamer} alt="A treatment bed seen through the facial steamer ring" widths={[301, 558]} sizes="301px" format="webp" loading="eager" /></figure>
-      <figure class="ph ph--flyer" data-up><Image src={flyerPiercing} alt="The clinic's ear piercing flyer: elegant, safe, confident" widths={[410, 552]} sizes="410px" format="webp" loading="eager" /></figure>
+      <figure class="ph ph--led" data-up><Image src={ledTherapy} alt="Red LED light therapy at the clinic, the client's face covered by a towel" widths={[410, 548]} sizes="(max-width: 767px) 64vw, (max-width: 1023px) 60vw, 410px" format="webp" priority /></figure>
+      <figure class="ph ph--grace" data-up><Image src={msGrace} alt="Ms. Grace, Medical Aesthetician, in her white coat inside the clinic" sizes="(max-width: 1023px) 33vw, 196px" format="webp" loading="eager" /></figure>
+      <figure class="ph ph--steam" data-up><Image src={steamer} alt="A treatment bed seen through the facial steamer ring" widths={[301, 558]} sizes="(max-width: 1023px) 33vw, 301px" format="webp" loading="eager" /></figure>
+      <figure class="ph ph--flyer" data-up><Image src={flyerPiercing} alt="The clinic's ear piercing flyer: elegant, safe, confident" widths={[410, 552]} sizes="(max-width: 1023px) 66vw, 410px" format="webp" loading="eager" /></figure>
       <p class="sticker" data-up role="img" aria-label={`Walk-ins welcome. Since ${clinic.since}, Room 13, Roxas City`}>
         <svg viewBox="0 0 132 132" aria-hidden="true"><defs><path id="ring" d="M66 66m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs><text><textPath href="#ring" textLength="312" lengthAdjust="spacing">Since {clinic.since} · Room 13 · Roxas City ·</textPath></text></svg>
         <b aria-hidden="true">Walk-ins<br>welcome</b>
@@ -50,7 +50,7 @@ import flyerPiercing from '../assets/images/flyer-piercing.png';
 h1{margin-top:20px;font:800 clamp(56px,8.6vw,124px)/.86 var(--display);font-stretch:62%;font-variation-settings:"wdth" 62;text-transform:uppercase;letter-spacing:-.01em;color:var(--ink)}
 h1 em{font-style:normal;color:var(--action)}
 .lead{font-size:18px;line-height:1.55;max-width:31em}
-.actions{display:flex;gap:12px;margin-top:24px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .visit{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin-top:18px;font-size:15px;color:var(--muted)}
 .visit a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500;color:var(--ink);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 10px)/100% 1px no-repeat}
 .spread{grid-column:7 / -1;position:relative;display:grid;gap:var(--gap);
@@ -73,4 +73,30 @@ h1 em{font-style:normal;color:var(--action)}
 .sticker text{font:600 12.5px var(--text);letter-spacing:.16em;text-transform:uppercase;fill:#fff}
 .sticker b{font:800 21px/.95 var(--display);font-variation-settings:"wdth" 62;text-transform:uppercase;letter-spacing:.01em;text-align:center}
 @keyframes spin{to{transform:rotate(1turn)}}
+
+/* Laptops and landscape tablets: same spread, slightly smaller lead */
+@media (max-width:1279px){
+  .lead{font-size:17px}
+}
+/* Portrait tablets and phones: headline and actions first, then the photo spread at full width */
+@media (max-width:1023px){
+  .hero{min-height:0;padding:calc(var(--nav) + 40px) 0 56px}
+  .hero .wrap{row-gap:48px}
+  .hero__text{grid-column:1 / -1;justify-content:flex-start;padding-right:0}
+  h1{font-size:clamp(54px,11vw,104px);max-width:9em}
+  .lead{max-width:36em}
+  .spread{grid-column:1 / -1;max-height:none;aspect-ratio:7 / 5}
+}
+@media (max-width:767px){
+  .hero{padding:calc(var(--nav) + 28px) 0 48px}
+  .hero .wrap{row-gap:40px}
+  .hero__text{gap:24px}
+  .kicker{font-size:13px}
+  h1{margin-top:14px;font-size:clamp(50px,15.5vw,84px)}
+  .lead{font-size:16.5px}
+  .actions .btn{flex:1 1 auto}
+  .spread{aspect-ratio:4 / 5;grid-template-rows:minmax(0,1.2fr) minmax(0,1fr)}
+  .sticker{width:104px;height:104px;top:calc(54.5% - 52px);left:calc((100% - 5*var(--gap))/3 + var(--gap)*1.5 - 52px)}
+  .sticker b{font-size:17px}
+}
 </style>

@@ -10,10 +10,10 @@ import laserHandpiece from '../assets/images/laser-handpiece.png';
   <div class="wrap">
     <h2 class="strip-word" id="c-h" data-reveal>Room 13 <small>Treatment beds, the facial steamer, the LED light and the laser, on the second floor of Capiz Business Center.</small></h2>
     <div class="strip" data-reveal="stagger" data-settle>
-      <figure class="ph zoom"><span class="ph__in"><Image src={ledAndLaser} alt="The red LED therapy machine beside the laser unit" widths={[331, 548]} sizes="331px" format="webp" /></span></figure>
-      <figure class="ph zoom"><span class="ph__in"><Image src={steamerCabinet} alt="White cabinet with painted pink flowers in the treatment room" format="webp" /></span></figure>
-      <figure class="ph zoom"><span class="ph__in"><Image src={steamerBed} alt="A treatment bed seen through the facial steamer ring" widths={[305, 558]} sizes="305px" format="webp" /></span></figure>
-      <figure class="ph zoom"><span class="ph__in"><Image src={laserHandpiece} alt="The laser handpiece on its stand" format="webp" /></span></figure>
+      <figure class="ph zoom"><span class="ph__in"><Image src={ledAndLaser} alt="The red LED therapy machine beside the laser unit" widths={[331, 548]} sizes="(max-width: 767px) 46vw, (max-width: 1023px) 31vw, 331px" format="webp" /></span></figure>
+      <figure class="ph zoom"><span class="ph__in"><Image src={steamerCabinet} alt="White cabinet with painted pink flowers in the treatment room" sizes="(max-width: 767px) 46vw, (max-width: 1023px) 31vw, 240px" format="webp" /></span></figure>
+      <figure class="ph zoom"><span class="ph__in"><Image src={steamerBed} alt="A treatment bed seen through the facial steamer ring" widths={[305, 558]} sizes="(max-width: 767px) 46vw, (max-width: 1023px) 31vw, 305px" format="webp" /></span></figure>
+      <figure class="ph zoom"><span class="ph__in"><Image src={laserHandpiece} alt="The laser handpiece on its stand" sizes="(max-width: 767px) 46vw, (max-width: 1023px) 47vw, 240px" format="webp" /></span></figure>
       <div class="tile"><b>{clinic.since}</b><span>In Roxas City since, at Capiz Business Center</span></div>
     </div>
   </div>
@@ -21,11 +21,33 @@ import laserHandpiece from '../assets/images/laser-handpiece.png';
 
 <style is:global>
 /* Gallery: a type banner over a strip */
-.strip-word{font:800 250px/.8 var(--display);font-variation-settings:"wdth" 62;text-transform:uppercase;color:var(--action);letter-spacing:-.015em;display:flex;justify-content:space-between;align-items:end}
+.strip-word{font:800 clamp(104px,17.4vw,250px)/.8 var(--display);font-variation-settings:"wdth" 62;text-transform:uppercase;color:var(--action);letter-spacing:-.015em;display:flex;justify-content:space-between;align-items:end}
 .strip-word small{font:500 17px/1.5 var(--text);text-transform:none;color:var(--muted);max-width:20em;letter-spacing:0;padding-bottom:18px}
 .strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--gap);margin-top:36px;height:340px}
 .strip .ph img{object-position:40% 55%}
 .strip .tile{border-radius:var(--r);background:var(--action);color:#fff;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
 .strip .tile b{font:800 92px/.85 var(--display);font-variation-settings:"wdth" 62;text-transform:uppercase}
 .strip .tile span{font-size:15px}
+
+@media (max-width:1279px){
+  .strip{height:300px}
+  .strip .tile b{font-size:72px}
+}
+/* tablets: three photos over two, then the year tile as a closing band */
+@media (max-width:1023px){
+  .strip-word{flex-direction:column;align-items:flex-start;gap:20px}
+  .strip-word small{padding-bottom:0}
+  .strip{height:auto;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:220px}
+  .strip>*{grid-column:span 2}
+  .strip>:nth-child(n+4){grid-column:span 3}
+  .strip>.tile{grid-column:1 / -1;flex-direction:row;align-items:end;justify-content:flex-start;gap:24px}
+  .strip>.tile span{max-width:18em;padding-bottom:6px}
+}
+@media (max-width:767px){
+  .strip-word small{font-size:16px}
+  .strip{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(150px,44vw,240px);margin-top:28px}
+  .strip>*,.strip>:nth-child(n+4){grid-column:span 1}
+  .strip>.tile{grid-column:1 / -1;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:16px}
+  .strip .tile b{font-size:64px}
+}
 </style>

@@ -17,9 +17,23 @@ const links = [
     <a class="logo" href="#hero" aria-label="Grace Facial Center, Roxas City, Capiz">
       <Image src={logo} alt="Grace Facial Center, Roxas City, Capiz" widths={[101, 202, 337]} sizes="101px" format="webp" quality={90} loading="eager" />
     </a>
-    <ul class="nav__links">
+    <ul class="nav__links" id="site-menu" popover>
       {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
     </ul>
     <a class="btn btn--primary" href={`tel:${clinic.phone.e164}`}>Book now</a>
+    <button class="menu-btn" type="button" popovertarget="site-menu" aria-controls="site-menu" aria-expanded="false"><i aria-hidden="true"></i><span>Menu</span></button>
   </div>
 </header>
+
+<!-- Phone and tablet menu: close it after a link is tapped, keep aria-expanded in step,
+     and fall back to a class toggle on browsers without the popover API. -->
+<script is:inline>
+(function(){
+  var m=document.getElementById('site-menu'),b=document.querySelector('.menu-btn');if(!m||!b)return;
+  var pop=typeof m.showPopover==='function';
+  function set(o){b.setAttribute('aria-expanded',o?'true':'false')}
+  if(pop)m.addEventListener('toggle',function(e){set(e.newState==='open')});
+  else{m.removeAttribute('popover');b.removeAttribute('popovertarget');b.addEventListener('click',function(){set(m.classList.toggle('open'))})}
+  m.addEventListener('click',function(e){if(!e.target.closest('a'))return;if(pop){if(m.matches(':popover-open'))m.hidePopover()}else set(m.classList.remove('open'))});
+})();
+</script>

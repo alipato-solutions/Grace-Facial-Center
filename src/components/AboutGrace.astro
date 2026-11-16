@@ -11,7 +11,7 @@ import msGrace from '../assets/images/ms-grace.png';
       <p class="line">We make your skin Graceful, naturally beautiful.</p>
     </div>
     <div class="bio__r">
-      <figure class="ph zoom" data-reveal="settle"><span class="ph__in"><Image src={msGrace} alt="Ms. Grace in her white coat with the clinic logo" format="webp" /></span></figure>
+      <figure class="ph zoom" data-reveal="settle"><span class="ph__in"><Image src={msGrace} alt="Ms. Grace in her white coat with the clinic logo" sizes="(max-width: 767px) 64vw, 300px" format="webp" /></span></figure>
       <p class="badge" data-reveal="pop" style="--i:6" role="img" aria-label={`Since ${clinic.since}`}><span><small>Since</small><b>{clinic.since}</b></span></p>
     </div>
   </div>
@@ -22,11 +22,28 @@ import msGrace from '../assets/images/ms-grace.png';
 .bio{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:center}
 .bio__l{grid-column:1 / span 7}
 .bio__l p.body{font-size:19px;max-width:30em;margin-top:34px}
-.bio__l p.line{font:800 34px/1 var(--display);font-variation-settings:"wdth" 62;text-transform:uppercase;color:var(--action);margin-top:22px}
+.bio__l p.line{font:800 clamp(26px,2.4vw,34px)/1 var(--display);font-variation-settings:"wdth" 62;text-transform:uppercase;color:var(--action);margin-top:22px}
 .bio__r{grid-column:9 / -1;position:relative;justify-self:end}
 .bio__r .ph{width:300px;height:457px}
 .bio__r .ph img{object-position:50% 25%}
 .badge{position:absolute;left:-70px;bottom:40px;width:140px;height:140px;border-radius:50%;background:var(--action);color:#fff;display:grid;place-items:center;text-align:center;box-shadow:0 0 0 4px var(--surface),0 0 0 6px var(--blue)}
 .badge b{font:800 44px/.85 var(--display);font-variation-settings:"wdth" 62}
 .badge small{display:block;font:600 11px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+
+@media (max-width:1023px){
+  .bio__l{grid-column:1 / span 6}
+  .bio__l p.body{font-size:18px}
+  .bio__r{grid-column:8 / -1}
+  .bio__r .ph{width:100%;max-width:300px;height:auto;aspect-ratio:300 / 457}
+  .badge{left:-40px;bottom:28px;width:112px;height:112px}
+  .badge b{font-size:36px}
+}
+/* phones: text first, then the portrait with its badge, kept clear of the screen edge */
+@media (max-width:767px){
+  .bio{display:flex;flex-direction:column;align-items:stretch;gap:48px}
+  .bio__l p.body{font-size:17px;margin-top:24px}
+  .bio__r{align-self:center;margin-left:44px}
+  .bio__r .ph{width:min(64vw,280px)}
+  .badge{left:-44px}
+}
 </style>

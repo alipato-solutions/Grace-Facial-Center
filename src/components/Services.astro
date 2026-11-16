@@ -21,7 +21,7 @@ const tags = [
     </div>
     <div class="wall">
       <article class="poster" data-reveal>
-        <figure class="ph zoom"><span class="ph__in"><Image src={image(featured.image)} alt={featured.imageAlt} widths={[320, 372]} sizes="320px" format="webp" /></span></figure>
+        <figure class="ph zoom"><span class="ph__in"><Image src={image(featured.image)} alt={featured.imageAlt} widths={[320, 372]} sizes="(max-width: 767px) 148px, (max-width: 1023px) 260px, 320px" format="webp" /></span></figure>
         <h3 class="h3">{featured.name}</h3>
         <p><b class="peso">{peso(featured.price)}</b>{featured.save ? <span>Save {peso(featured.save)}</span> : null}</p>
       </article>
@@ -85,4 +85,44 @@ const tags = [
 .row ul{grid-column:5 / -1;display:flex;flex-wrap:wrap;gap:10px}
 .row li{height:42px;display:inline-flex;align-items:center;padding:0 18px;border-radius:99px;background:var(--paper);border:1px solid rgba(183,4,78,.25);font-size:16px;font-weight:500}
 .rows__end{display:flex;align-items:center;justify-content:space-between;margin-top:32px;font-size:17px}
+
+@media (max-width:1279px){
+  .poster .ph{width:100%}
+  .tags{grid-column:5 / -1}
+  .tags li b{font-size:44px}
+  .row .h3{font-size:clamp(30px,3.3vw,44px)}
+}
+/* tablets: the featured offer becomes a horizontal card above the tag wall */
+@media (max-width:1023px){
+  .wall{display:flex;flex-direction:column;gap:48px}
+  .poster{display:grid;grid-template-columns:minmax(0,260px) 1fr;column-gap:28px;align-items:end}
+  .poster .ph{grid-row:1 / span 2;width:100%}
+  .poster .h3{margin-top:0}
+  .tags{width:100%}
+  .tags li{min-height:136px}
+  .row{display:block;padding:24px 0}
+  .row .h3{margin-bottom:16px}
+  .rows__end{gap:16px 24px;flex-wrap:wrap}
+}
+@media (max-width:767px){
+  .wall{gap:40px}
+  .poster{grid-template-columns:minmax(0,148px) 1fr;column-gap:18px}
+  .poster .h3{font-size:28px}
+  .poster p{flex-wrap:wrap;gap:6px 10px}
+  .poster p b{font-size:48px}
+  .tags__h{flex-direction:column;gap:8px}
+  .tags__h .h3{font-size:38px}
+  .tags ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .tags li{min-height:124px;padding:16px 14px 14px}
+  .tags li b{font-size:40px}
+  .tags li span{font-size:15px}
+  .row li{height:auto;min-height:40px;padding:8px 14px;font-size:15px;line-height:1.25}
+  .row ul{gap:8px}
+  .rows__end{flex-direction:column;align-items:stretch;font-size:16px}
+}
+@media (max-width:374px){
+  .poster{grid-template-columns:1fr}
+  .poster .ph{grid-row:auto;max-width:220px;margin-bottom:16px}
+  .tags li b{font-size:34px}
+}
 </style>

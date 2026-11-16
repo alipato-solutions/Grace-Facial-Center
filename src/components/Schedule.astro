@@ -24,17 +24,31 @@ const branches = ['Roxas City, Capiz', 'Pavia, Iloilo', 'Bulacan', 'Lipa, Batang
 <style is:global>
 /* Schedule and branches: two-city split poster */
 .split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
-.city{border-radius:var(--r);padding:36px;min-height:400px;display:flex;flex-direction:column;justify-content:space-between}
+.city{container-type:inline-size;border-radius:var(--r);padding:36px;min-height:400px;display:flex;flex-direction:column;justify-content:space-between}
 .city--pavia{grid-column:1 / span 5;background:var(--blush);border:1px solid var(--line)}
 .city--roxas{grid-column:6 / -1;background:var(--action);color:#fff}
-.city .days{white-space:nowrap;font:800 124px/.82 var(--display);font-variation-settings:"wdth" 62;text-transform:uppercase}
+.city .days{white-space:nowrap;font:800 min(124px,25cqi)/.82 var(--display);font-variation-settings:"wdth" 62;text-transform:uppercase}
 .city--pavia .days{color:var(--action)}
-.city--roxas .days{font-size:176px}
-.city .h3{font-size:46px}
+.city--roxas .days{font-size:min(176px,25cqi)}
+.city .h3{font-size:clamp(30px,3.6vw,46px)}
 .city p{font-size:18px;margin-top:6px}
-.chips{display:flex;gap:12px;margin-top:28px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center}
 .chips .chips{margin:0}
 .chips>span{font:600 13px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:8px}
 .chips li{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:99px;border:1px solid var(--line);background:var(--paper);font-weight:500}
 .chips li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
+
+@media (max-width:1023px){
+  .city{min-height:340px;padding:28px}
+  .city p{font-size:16px}
+}
+/* phones: the two cities stack, each sized to its words */
+@media (max-width:767px){
+  .split{display:flex;flex-direction:column;gap:var(--gap)}
+  .city{min-height:0;padding:24px;gap:36px}
+  .city--roxas .days,.city--pavia .days{font-size:min(124px,27cqi)}
+  .chips>span{width:100%}
+  .chips .chips{gap:8px}
+  .chips li{height:42px;padding:0 16px;font-size:15px}
+}
 </style>

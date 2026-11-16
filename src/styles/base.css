@@ -7,13 +7,14 @@
   --action:#b7044e; --action-hover:#8d033c; --action-ink:#fff; --deep:#8d033c; --hot:#e3155f;
   --blue:#265273; --focus:#b7044e;
   --display:"Archivo",Impact,sans-serif; --text:"Onest",ui-sans-serif,sans-serif;
-  --gut:80px; --nav:76px; --gap:24px; --r:14px;
+  --gut:clamp(16px,5.5vw,80px); --nav:76px; --gap:clamp(12px,1.7vw,24px); --r:14px;
   --ease:cubic-bezier(.2,.8,.2,1); --ee:cubic-bezier(.22,1,.36,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--text);-webkit-font-smoothing:antialiased;min-width:1280px}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
+a,button{-webkit-tap-highlight-color:rgba(183,4,78,.12)}
 img{display:block;max-width:100%}
 ul{list-style:none}
 .wrap{width:min(100% - 2*var(--gut),1280px);margin-inline:auto}
@@ -27,7 +28,9 @@ main>section{scroll-margin-top:var(--nav)}
 .nav .wrap{height:100%;display:flex;align-items:center;gap:32px}
 .logo{line-height:0;border-radius:8px;overflow:hidden}
 .logo img{height:58px;width:auto;aspect-ratio:337/194}
-.nav__links{display:flex;gap:28px;margin-left:auto}
+/* the list carries [popover] for the phone menu; on desktop it is reset to an ordinary inline row */
+.nav__links,.nav__links[popover]{display:flex;gap:28px;margin:0 0 0 auto;position:static;inset:auto;width:auto;height:auto;padding:0;border:0;background:none;color:inherit;overflow:visible}
+.menu-btn{display:none}
 .nav__links a,.ul{font-size:15px;font-weight:500;text-decoration:none;color:var(--muted);display:inline-flex;align-items:center;min-height:44px;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/0 1px no-repeat;transition:color 400ms var(--soft),background-size 500ms var(--soft)}
 
 /* Buttons and the arrow icon */
@@ -44,11 +47,11 @@ main>section{scroll-margin-top:var(--nav)}
 .ph img{width:100%;height:100%;object-fit:cover;transition:transform 900ms var(--soft)}
 
 /* Shared body type */
-.h2{font:800 96px/.86 var(--display);font-variation-settings:"wdth" 62;text-transform:uppercase;letter-spacing:-.01em}
-.h3{font:800 34px/.95 var(--display);font-variation-settings:"wdth" 62;text-transform:uppercase}
+.h2{font:800 clamp(46px,6.7vw,96px)/.86 var(--display);font-variation-settings:"wdth" 62;text-transform:uppercase;letter-spacing:-.01em}
+.h3{font:800 clamp(28px,2.4vw,34px)/.95 var(--display);font-variation-settings:"wdth" 62;text-transform:uppercase}
 .peso{font-family:var(--display);font-weight:800;font-variation-settings:"wdth" 70}
 .mut{color:var(--muted)}
-.giant{font:800 236px/.8 var(--display);font-variation-settings:"wdth" 62;text-transform:uppercase;letter-spacing:-.015em}
+.giant{font:800 clamp(92px,16.4vw,236px)/.8 var(--display);font-variation-settings:"wdth" 62;text-transform:uppercase;letter-spacing:-.015em}
 .giant span{color:var(--action);display:block}
 
 /* Section shells ("Poster Spreads"): loud colour blocks, price tags, giant stacked type */
@@ -67,3 +70,57 @@ footer.foot{border-top:1px solid var(--line);padding:28px 0 36px;font-size:14px;
 footer.foot .wrap{display:flex;gap:28px;align-items:center}
 footer.foot img{height:44px;width:auto;aspect-ratio:337/194;border-radius:6px}
 footer.foot p:last-child{margin-left:auto}
+
+/* ---------- Responsive ----------
+   The layout above is the desktop composition (1280px and up).
+   Below that, each step rethinks it for the device rather than shrinking it. */
+
+/* Large desktops: let the page breathe into the extra width */
+@media (min-width:1680px){
+  .wrap{width:min(100% - 2*var(--gut),1440px)}
+}
+
+/* Laptops and tablets in landscape */
+@media (max-width:1279px){
+  .nav__links{gap:20px}
+  .nav .wrap{gap:24px}
+}
+
+/* Tablets in portrait and below: the nav folds into a menu, sections size to their content */
+@media (max-width:1023px){
+  :root{--nav:68px}
+  .logo img{height:50px}
+  .nav .btn{margin-left:auto}
+  .menu-btn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 16px;border-radius:99px;border:1px solid rgba(42,17,25,.3);background:none;color:var(--ink);font:500 15px/1 var(--text);cursor:pointer}
+  .menu-btn i{position:relative;width:16px;height:10px;border-block:1.5px solid currentColor}
+  .menu-btn{-webkit-tap-highlight-color:transparent;transition:background-color 300ms var(--soft),color 300ms var(--soft)}
+  .menu-btn[aria-expanded=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  /* the link list becomes a panel under the bar (a popover, so Esc and tapping outside close it) */
+  .nav__links,.nav__links[popover]{position:fixed;inset:var(--nav) 0 auto 0;width:100%;height:auto;margin:0;padding:8px var(--gut) 24px;border:0;border-bottom:1px solid var(--line);background:var(--bg);color:var(--ink);flex-direction:column;gap:0;box-shadow:0 30px 40px -30px rgba(141,3,60,.35)}
+  .nav__links:not(:popover-open):not(.open){display:none}
+  .nav__links li+li{border-top:1px solid var(--line)}
+  .nav__links a{width:100%;min-height:58px;font:800 30px/1 var(--display);font-variation-settings:"wdth" 62;text-transform:uppercase;color:var(--ink);background:none}
+  .sec{min-height:0;padding:80px 0}
+  .top{flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:36px}
+  .top>p{max-width:34em}
+}
+
+/* Phones */
+@media (max-width:767px){
+  :root{--nav:64px;--r:12px}
+  .logo img{height:44px}
+  .nav .wrap{gap:10px}
+  .nav .btn{height:44px;padding:0 18px;font-size:15px}
+  .sec{padding:64px 0}
+  .top>p{font-size:16px}
+  .btn{height:52px;padding:0 22px}
+  footer.foot .wrap{flex-direction:column;align-items:flex-start;gap:12px}
+  footer.foot p:last-child{margin-left:0}
+}
+
+/* Small phones (iPhone SE, older Androids) */
+@media (max-width:374px){
+  .menu-btn{padding:0 12px}
+  .menu-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .nav .btn{padding:0 14px}
+}
